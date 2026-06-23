@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Угадай число</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#FFD54F,#FFF176);
+}
+
+.container{
+    width:420px;
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#F57F17;
+    margin-bottom:10px;
+}
+
+p{
+    color:#555;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    text-align:center;
+    border:2px solid #FFD54F;
+    border-radius:12px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#F9A825;
+    box-shadow:0 0 10px rgba(255,193,7,.4);
+}
+
+button{
+    margin-top:18px;
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    font-weight:bold;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#FFC107;
+    color:#4E342E;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#FFB300;
+    transform:translateY(-2px);
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+#message{
+    margin-top:25px;
+    font-size:24px;
+    font-weight:bold;
+    min-height:40px;
+    color:#F57F17;
+}
+
+#attempts{
+    margin-top:15px;
+    color:#666;
+}
+
+.restart{
+    margin-top:20px;
+    background:#8BC34A;
+    display:none;
+}
+
+.restart:hover{
+    background:#7CB342;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎯 Угадай число</h1>
+
+<p>Компьютер загадал число от <b>1</b> до <b>100</b></p>
+
+<input
+type="number"
+id="guess"
+min="1"
+max="100"
+placeholder="Введите число">
+
+<button onclick="checkGuess()">Проверить</button>
+
+<div id="message"></div>
+<div id="attempts">Попыток: 0</div>
+
+<button class="restart" id="restart" onclick="newGame()">
+🔄 Новая игра
+</button>
+
+</div>
+
+<script>
+
+let secret = Math.floor(Math.random()*100)+1;
+let tries = 0;
+
+function checkGuess(){
+
+    const input = document.getElementById("guess");
+    const message = document.getElementById("message");
+
+    const value = Number(input.value);
+
+    if(!value || value<1 || value>100){
+        message.textContent="Введите число от 1 до 100";
+        return;
+    }
+
+    tries++;
+    document.getElementById("attempts").textContent =
+        "Попыток: " + tries;
+
+    if(value < secret){
+        message.textContent="📈 Загаданное число больше";
+    }
+    else if(value > secret){
+        message.textContent="📉 Загаданное число меньше";
+    }
+    else{
+        message.innerHTML="🎉 Вы угадали!<br>Число было <b>"+secret+"</b>";
+        document.getElementById("restart").style.display="block";
+        input.disabled=true;
+    }
+
+    input.value="";
+    input.focus();
+}
+
+function newGame(){
+
+    secret = Math.floor(Math.random()*100)+1;
+    tries = 0;
+
+    document.getElementById("guess").disabled=false;
+    document.getElementById("guess").value="";
+    document.getElementById("guess").focus();
+
+    document.getElementById("message").textContent="";
+    document.getElementById("attempts").textContent="Попыток: 0";
+    document.getElementById("restart").style.display="none";
+}
+
+document.getElementById("guess").addEventListener("keydown",function(e){
+    if(e.key==="Enter"){
+        checkGuess();
+    }
+});
+
+</script>
+
+</body>
+</html>
